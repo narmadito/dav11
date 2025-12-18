@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+
+    * { 
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+    }
+    
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0c122c;
+      background-size: contain;
+      color: #dddbff;
+    }
+
+
+    .container {
+      display: flex;
+      align-items: flex-end;
+      gap: 30px;
+      max-width: 900px;
+      width: 90%;
+    }
+
+    .card-left {
+      background: #1d2c67;
+      padding: 40px;
+      border-radius: 10px 100px 10px 10px;
+      flex: 1;
+    }
+
+    .icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .icon-box {
+      background: #0c122c;
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+
+    .card-right {
+      background: #1d2c67;
+      padding: 40px;
+      border-radius: 10px;
+      flex: 2;
+      position: relative;
+    }
+
+    .bar-outer {
+      background: #0c122c;
+      height: 20px;
+      border-radius: 10px;
+      padding: 3px;
+      margin: 15px 0 10px;
+    }
+
+    .bar-inner {
+      height: 100%;
+      width: 81.5%;
+      background: linear-gradient(to right, #ffa399, #ff4d97);
+      border-radius: 10px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding-right: 2px;
+    }
+
+    .dot { width: 10px; height: 10px; background: white; border-radius: 50%; }
+
+    .range {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .bubble {
+      position: absolute;
+      top: -50px;
+      right: 40px;
+      background: white;
+      color: #0c122c;
+      padding: 20px 25px;
+      border-radius: 10px 10px 0 10px;
+      font-weight: bold;
+      font-size: 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bubble span { font-size: 14px; color: #848794; text-transform: uppercase; }
+
+    .bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: 0;
+      border-top: 20px solid white;
+      border-left: 20px solid transparent;
+    }
+
+    @media (max-width: 700px) {
+      .container { flex-direction: column; align-items: stretch; }
+      .bubble { top: auto; bottom: -50px; right: 50%; transform: translateX(50%); border-radius: 10px; }
+      .bubble::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card-left">
+      <img src="images/logo.svg" alt="logo">
+      <div class="icons">
+        <div class="icon-box"><img src="images/icon-document.svg"></div>
+        <div class="icon-box"><img src="images/icon-folder.svg"></div>
+        <div class="icon-box"><img src="images/icon-upload.svg"></div>
+      </div>
+    </div>
+
+    <div class="card-right">
+      <p>You’ve used <strong>815 GB</strong> of your storage</p>
+      
+      <div class="bar-outer">
+        <div class="bar-inner"><div class="dot"></div></div>
+      </div>
+
+      <div class="range">
+        <span>0 GB</span>
+        <span>1000 GB</span>
+      </div>
+
+      <div class="bubble">
+        185 <span>GB Left</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
